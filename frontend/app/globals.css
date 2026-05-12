@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display';
+  --font-body: 'DM Sans';
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f5f0e8;
+  color: #0f0e0c;
+  font-family: var(--font-body), sans-serif;
+  min-height: 100vh;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-ink text-cream px-6 py-3 font-medium tracking-wide transition-all duration-200 hover:bg-amber-700 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply border border-ink/20 text-ink px-6 py-3 font-medium tracking-wide transition-all duration-200 hover:bg-ink hover:text-cream active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full bg-transparent border-b-2 border-ink/20 py-3 px-0 text-ink placeholder-muted/60 outline-none focus:border-ink transition-colors duration-200 font-body text-base;
+  }
+
+  .todo-item {
+    @apply flex items-center gap-4 p-4 border border-ink/10 bg-cream/80 backdrop-blur-sm transition-all duration-200 hover:border-ink/30 hover:shadow-sm;
+  }
+}
+
+/* Custom checkbox */
+.checkbox-custom {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #0f0e0c;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.checkbox-custom:checked {
+  background: #0f0e0c;
+}
+
+.checkbox-custom:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 6px;
+  height: 10px;
+  border: 2px solid #f5f0e8;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+/* Strikethrough animation */
+.task-title {
+  position: relative;
+  display: inline-block;
+}
+
+.task-title.completed::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1.5px;
+  background: #6b6456;
+  animation: strike 0.3s ease forwards;
+  width: 100%;
+}
+
+@keyframes strike {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Loading spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #f5f0e8;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.spinner-dark {
+  border-color: #0f0e0c;
+  border-top-color: transparent;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Page transitions */
+.page-enter {
+  animation: slideUp 0.4s ease forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
